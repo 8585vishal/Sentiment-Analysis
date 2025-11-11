@@ -1,0 +1,153 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Custom CSS Variables for Sentiment Analysis */
+:root {
+  --border: 214.3 31.8% 91.4%;
+  --background: 0 0% 100%;
+  --foreground: 222.2 84% 4.9%;
+  --sentiment-positive: #10b981;
+  --sentiment-negative: #ef4444;
+  --sentiment-neutral: #f59e0b;
+  --chart-grid: #f0f0f0;
+  --chart-text: #6b7280;
+}
+
+/* Professional Data Science Design System */
+.sentiment-positive {
+  color: var(--sentiment-positive);
+}
+
+.sentiment-negative {
+  color: var(--sentiment-negative);
+}
+
+.sentiment-neutral {
+  color: var(--sentiment-neutral);
+}
+
+/* Smooth animations for data updates */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.5s ease-out;
+}
+
+/* Custom scrollbar for data feeds */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 3px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Professional chart styling */
+.recharts-tooltip-wrapper {
+  outline: none !important;
+}
+
+/* Loading states */
+.loading-pulse {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Enhanced focus states for accessibility */
+.focus-ring:focus {
+  @apply outline-none ring-2 ring-blue-500 ring-offset-2;
+}
+
+/* Academic paper style typography */
+.academic-heading {
+  @apply font-semibold text-gray-900 leading-tight;
+}
+
+.academic-body {
+  @apply text-gray-700 leading-relaxed;
+}
+
+.academic-caption {
+  @apply text-sm text-gray-600 leading-normal;
+}
+
+/* Data visualization specific styling */
+.chart-container {
+  @apply bg-white rounded-lg shadow-sm border p-4;
+}
+
+.metric-card {
+  @apply bg-white rounded-lg shadow-sm border p-6 hover:shadow-md transition-shadow;
+}
+
+.status-indicator {
+  @apply w-2 h-2 rounded-full animate-pulse;
+}
+
+.status-active {
+  @apply bg-green-500;
+}
+
+.status-warning {
+  @apply bg-amber-500;
+}
+
+.status-error {
+  @apply bg-red-500;
+}
+
+/* Sentiment-specific UI components */
+.sentiment-badge {
+  @apply inline-flex items-center px-2 py-1 rounded-full text-xs font-medium;
+}
+
+.sentiment-badge-positive {
+  @apply bg-green-100 text-green-800 border border-green-200;
+}
+
+.sentiment-badge-negative {
+  @apply bg-red-100 text-red-800 border border-red-200;
+}
+
+.sentiment-badge-neutral {
+  @apply bg-amber-100 text-amber-800 border border-amber-200;
+}
